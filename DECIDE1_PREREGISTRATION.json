@@ -1,0 +1,190 @@
+{
+ "schema": "cain42.rsi_decide1.preregistration.v1",
+ "organization": "FIRME AI CORPORATION",
+ "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL \u00b7 LEVEL E: NOT ESTABLISHED",
+ "study_id": "RSI-DECIDE-1-QUERY-OR-INVENT",
+ "frozen_at": "2026-12-13T17:05:55Z",
+ "question": "Given an unresolved task, should the system gather a designed observation, extend its hypothesis space, or decline \u2014 and can it decide from the structure of its version space?",
+ "mechanism": "All policies share the elimination query rule (QUERY-2). They differ only in when the hypothesis space is extended: never (QUERY_ONLY), always (INVENT_ALWAYS), or when the consistent set is empty \u2014 re-checked after every query (DIAGNOSE).",
+ "base_space": "16 programs: IDENTITY(red) + LEN_SCALE(T,k,red), T in {8,10,12}, k in {2,-2}",
+ "invention_bank": "6 programs: parity mod 2/3, first element, count(v>c) for c in {-3,0,3}",
+ "task_types": {
+  "AMBIGUOUS_IN_BASE": "true in base, visible lists shorter than the gate",
+  "IDENTIFIED_IN_BASE": "true in base, visible lists span the gate",
+  "OUT_OF_BASE": "true in the invention bank, base space empty",
+  "MASQUERADE": "true is count(v>3) but visible [a,-a] pairs make a base sum program fit; only falsifying evidence reveals the base space is wrong"
+ },
+ "query_budget": 4,
+ "hypotheses": {
+  "D1": "DIAGNOSE OUT_OF_BASE solve >= 0.90 and >= QUERY_ONLY + 0.80",
+  "D2": "DIAGNOSE in-base solve >= QUERY_ONLY - 0.02",
+  "D3": "DIAGNOSE in-base mean ops <= 1.02 x QUERY_ONLY",
+  "D4": "DIAGNOSE expansion rate on in-base tasks == 0",
+  "D5": "DIAGNOSE solve over all four task types >= 0.95"
+ },
+ "decision": "QUERY_OR_INVENT_SUPPORTED iff D1-D5; PARTIAL iff D1 and D2; else NOT_SUPPORTED.",
+ "sample": {
+  "dev_seeds": [
+   99301,
+   99302,
+   99303
+  ],
+  "n_test_seeds": 8,
+  "tasks_per_kind_per_seed": 12,
+  "test_seeds_derived_from": {
+   "source": "drand_public_latest",
+   "round": 6725017,
+   "randomness": "f4a28fd24bda6228380665ead8d249769c0f6fba62cb3f393453db4ae9e05b11"
+  }
+ },
+ "dev_base_rates": {
+  "by_kind": {
+   "AMBIGUOUS_IN_BASE": {
+    "n": 36,
+    "QUERY_ONLY": {
+     "solve": 1.0,
+     "ident": 1.0,
+     "labels": 1.417,
+     "ops": 232.0,
+     "expanded": 0.0
+    },
+    "INVENT_ALWAYS": {
+     "solve": 1.0,
+     "ident": 1.0,
+     "labels": 1.417,
+     "ops": 280.0,
+     "expanded": 0.0
+    },
+    "DIAGNOSE": {
+     "solve": 1.0,
+     "ident": 1.0,
+     "labels": 1.417,
+     "ops": 232.0,
+     "expanded": 0.0
+    }
+   },
+   "IDENTIFIED_IN_BASE": {
+    "n": 36,
+    "QUERY_ONLY": {
+     "solve": 1.0,
+     "ident": 1.0,
+     "labels": 0.667,
+     "ops": 226.9,
+     "expanded": 0.0
+    },
+    "INVENT_ALWAYS": {
+     "solve": 1.0,
+     "ident": 1.0,
+     "labels": 0.667,
+     "ops": 274.9,
+     "expanded": 0.0
+    },
+    "DIAGNOSE": {
+     "solve": 1.0,
+     "ident": 1.0,
+     "labels": 0.667,
+     "ops": 226.9,
+     "expanded": 0.0
+    }
+   },
+   "OUT_OF_BASE": {
+    "n": 36,
+    "QUERY_ONLY": {
+     "solve": 0.0,
+     "ident": 0.0,
+     "labels": 0.0,
+     "ops": 224.0,
+     "expanded": 0.0
+    },
+    "INVENT_ALWAYS": {
+     "solve": 1.0,
+     "ident": 1.0,
+     "labels": 0.0,
+     "ops": 272.0,
+     "expanded": 0.0
+    },
+    "DIAGNOSE": {
+     "solve": 1.0,
+     "ident": 1.0,
+     "labels": 0.0,
+     "ops": 496.0,
+     "expanded": 1.0
+    }
+   },
+   "MASQUERADE": {
+    "n": 36,
+    "QUERY_ONLY": {
+     "solve": 0.0,
+     "ident": 0.083333,
+     "labels": 0.917,
+     "ops": 231.3,
+     "expanded": 0.0
+    },
+    "INVENT_ALWAYS": {
+     "solve": 1.0,
+     "ident": 1.0,
+     "labels": 1.306,
+     "ops": 284.0,
+     "expanded": 0.0
+    },
+    "DIAGNOSE": {
+     "solve": 0.888889,
+     "ident": 0.972222,
+     "labels": 2.222,
+     "ops": 492.0,
+     "expanded": 0.9167
+    }
+   }
+  },
+  "in_base": {
+   "n": 72,
+   "QUERY_ONLY": {
+    "solve": 1.0,
+    "ident": 1.0,
+    "labels": 1.042,
+    "ops": 229.4,
+    "expanded": 0.0
+   },
+   "INVENT_ALWAYS": {
+    "solve": 1.0,
+    "ident": 1.0,
+    "labels": 1.042,
+    "ops": 277.4,
+    "expanded": 0.0
+   },
+   "DIAGNOSE": {
+    "solve": 1.0,
+    "ident": 1.0,
+    "labels": 1.042,
+    "ops": 229.4,
+    "expanded": 0.0
+   }
+  },
+  "all": {
+   "n": 144,
+   "QUERY_ONLY": {
+    "solve": 0.5,
+    "ident": 0.520833,
+    "labels": 0.75,
+    "ops": 228.5,
+    "expanded": 0.0
+   },
+   "INVENT_ALWAYS": {
+    "solve": 1.0,
+    "ident": 1.0,
+    "labels": 0.847,
+    "ops": 277.7,
+    "expanded": 0.0
+   },
+   "DIAGNOSE": {
+    "solve": 0.972222,
+    "ident": 0.993056,
+    "labels": 1.076,
+    "ops": 361.7,
+    "expanded": 0.4792
+   }
+  }
+ },
+ "compute_policy": "all fits, queries and labels charged",
+ "external_replications": 0
+}

@@ -1,0 +1,29 @@
+{
+ "ABSTAIN-1": {
+  "prereg_sha256": "71f16be5f42e6eebe1383003b2a5e4fe3cdb62632974949e75345534990b9e23",
+  "headline": {
+   "COMMIT_OCCAM_selective_error": 0.510417,
+   "ABSTAIN_coverage": 0.346354,
+   "ABSTAIN_selective_error": 0.0,
+   "error_recall": 1.0
+  }
+ },
+ "QUERY-2": {
+  "prereg_sha256": "2196cd8d99c17a3159e43d56c7dd9e2d77aa7102e9e131093c1b14fc5cb8082b",
+  "headline": {
+   "elim_b1": 0.614583,
+   "elim_b2": 0.947917,
+   "pairwise_b1": 0.0,
+   "post_ident_error": 0.0
+  }
+ },
+ "DECIDE-1": {
+  "prereg_sha256": "bc29630d59ebe3e57d0348043e2e1a254109ee25b3d7c61c7633d1b8461537b3",
+  "headline": {
+   "DIAGNOSE_all_solve": 0.976562,
+   "DIAGNOSE_out_of_base_solve": 1.0,
+   "DIAGNOSE_in_base_ops": 229.3,
+   "INVENT_ALWAYS_in_base_ops": 277.3
+  }
+ }
+}

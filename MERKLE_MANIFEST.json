@@ -1,0 +1,77 @@
+{
+ "schema": "cain42.rfc6962_merkle_manifest.v1",
+ "generated_at": "2026-12-13T17:41:36Z",
+ "organization": "FIRME AI CORPORATION",
+ "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL \u00b7 LEVEL E: NOT ESTABLISHED",
+ "study_dir": "CAIN42_V8_REPRO_KIT_RELIABILITY_2026-12-13",
+ "key_disclosure": "Signed with an internal FIRME AI CORPORATION Ed25519 key (SIGNING_PUBLIC_KEY.pem). NOT an external CA signature and NOT a statement that the scientific claims are true.",
+ "file_count": 13,
+ "merkle_root": "c0d88b25c3818bd920a67d10904c203360bea9846f03ac980df8e294af1e6926",
+ "files": [
+  {
+   "path": "ABSTAIN1_PREREGISTRATION.json",
+   "bytes": 5292,
+   "sha256": "71f16be5f42e6eebe1383003b2a5e4fe3cdb62632974949e75345534990b9e23"
+  },
+  {
+   "path": "ABSTAIN1_RESULTS.json",
+   "bytes": 231247,
+   "sha256": "fcf64a0cc3014dc25329ddb5ff7ae03f14de06a00423ebf65ed94d8653af1777"
+  },
+  {
+   "path": "DECIDE1_PREREGISTRATION.json",
+   "bytes": 4669,
+   "sha256": "bc29630d59ebe3e57d0348043e2e1a254109ee25b3d7c61c7633d1b8461537b3"
+  },
+  {
+   "path": "DECIDE1_RESULTS.json",
+   "bytes": 249266,
+   "sha256": "f9e2400e6b7649896a172a7d2c5956dcc636fbbe0c75b589d36315771d407aed"
+  },
+  {
+   "path": "LICENSE",
+   "bytes": 11350,
+   "sha256": "b15632aca779f9504099de522a39c6f2140f5414a24be4991cd073a902472440"
+  },
+  {
+   "path": "QUERY2_PREREGISTRATION.json",
+   "bytes": 8538,
+   "sha256": "2196cd8d99c17a3159e43d56c7dd9e2d77aa7102e9e131093c1b14fc5cb8082b"
+  },
+  {
+   "path": "QUERY2_RESULTS.json",
+   "bytes": 341912,
+   "sha256": "9204562ac96e439ef59d0951b222638a505f8ca5575168160c55dc3ca9dfcf5e"
+  },
+  {
+   "path": "README.md",
+   "bytes": 3144,
+   "sha256": "c96dea1809efb6fc352dd668605d89aa4118a870f1441af2f80e11951f0f9aaf"
+  },
+  {
+   "path": "check_abstain.py",
+   "bytes": 6339,
+   "sha256": "61ca44d1911f3eb2ec4f7f38b30a43695af76c1e1ec349f16d28da3203984b38"
+  },
+  {
+   "path": "check_decide.py",
+   "bytes": 7987,
+   "sha256": "6c89818be5da77c404796ceb91f98d5b2f6fe99c349a5f8e7546a2708cff1a56"
+  },
+  {
+   "path": "check_query.py",
+   "bytes": 6861,
+   "sha256": "cea53912f30dd81080b9c6d9b9b85587173e47e9107e49be9fdbd7ad38648a27"
+  },
+  {
+   "path": "expected.json",
+   "bytes": 760,
+   "sha256": "c71e31fd3a509810d221a723c178ce105ace05efb57963fa3f7adab235d80bf4"
+  },
+  {
+   "path": "reproduce.py",
+   "bytes": 1925,
+   "sha256": "81fe0b77e931565d66e5b50ead48bb79faba88b4eb6dac12dc2487af59865a7f"
+  }
+ ]
+}

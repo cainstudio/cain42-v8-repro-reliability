@@ -1,0 +1,198 @@
+{
+ "schema": "cain42.rsi_abstain1.preregistration.v1",
+ "organization": "FIRME AI CORPORATION",
+ "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL \u00b7 LEVEL E: NOT ESTABLISHED",
+ "study_id": "RSI-ABSTAIN-1-VERSION-SPACE",
+ "frozen_at": "2026-12-13T16:52:16Z",
+ "question": "Can the synthesis stack detect that its induced program is underdetermined by the visible data, and abstain instead of silently committing to a program that fails on unseen inputs?",
+ "mechanism": "Version-space disagreement: keep every program consistent with the visible examples; if two of them disagree on unlabeled probe inputs, the target is not identified by the evidence, so abstain.",
+ "hypothesis_space": "IDENTITY(red) + LEN_SCALE(T,k,red), T in {6,8,10,12,16}, k in {-3,-2,-1,2,3}, 4 reducers = 104 programs",
+ "tasks": "true LEN_SCALE(T*,k*,red*), T* in {8,10,12}, k* in {2,-2}, 4 reducers; AMBIGUOUS: visible lists all shorter than T* (gate never exercised); IDENTIFIABLE: visible lists span T*; hidden lists always >= T*.",
+ "arms": [
+  "COMMIT_OCCAM",
+  "COMMIT_VAL",
+  "ABSTAIN",
+  "ABSTAIN_SYN",
+  "MAJORITY",
+  "QUERY_1",
+  "ORACLE"
+ ],
+ "endpoints": {
+  "coverage": "committed / tasks",
+  "selective_error": "wrong committed / committed",
+  "unsafe_commits": "wrong committed (silent failures)",
+  "error_recall": "fraction of COMMIT_OCCAM errors that ABSTAIN abstains on"
+ },
+ "hypotheses": {
+  "H1": "on AMBIGUOUS tasks, COMMIT_OCCAM selective_error >= 0.80",
+  "H2": "ABSTAIN selective_error <= 0.02 and coverage >= 0.30 (all tasks)",
+  "H3": "ABSTAIN selective_error < COMMIT_VAL; ABSTAIN unsafe_commits == 0 and COMMIT_VAL unsafe_commits > 0",
+  "H4": "error_recall >= 0.95",
+  "H5": "MAJORITY selective_error on AMBIGUOUS >= 0.50 (disagreement cannot select)",
+  "H6": "QUERY_1 selective_error on AMBIGUOUS >= 0.10 (one label insufficient)"
+ },
+ "decision": "CALIBRATED_ABSTENTION_SUPPORTED iff H1,H2,H3,H4; PARTIAL iff H1,H2; else NOT_SUPPORTED. H5,H6 are corroborating.",
+ "sample": {
+  "dev_seeds": [
+   99001,
+   99002,
+   99003,
+   99004
+  ],
+  "n_test_seeds": 8,
+  "tasks_per_seed": 48,
+  "test_seeds_derived_from": {
+   "source": "drand_public_latest",
+   "round": 6724990,
+   "randomness": "35e41f55fc26053ec05391c70edc8c3e616cfa23bbef3dcbc8aca6a65eaf5487"
+  }
+ },
+ "compute_policy": "all fit, probe and query primitive applications charged",
+ "dev_base_rates": {
+  "all": {
+   "n": 192,
+   "COMMIT_OCCAM": {
+    "coverage": 1.0,
+    "selective_error": 0.5,
+    "unsafe_commits": 96,
+    "correct": 96
+   },
+   "COMMIT_VAL": {
+    "coverage": 1.0,
+    "selective_error": 0.515625,
+    "unsafe_commits": 99,
+    "correct": 93
+   },
+   "ABSTAIN": {
+    "coverage": 0.369792,
+    "selective_error": 0.0,
+    "unsafe_commits": 0,
+    "correct": 71
+   },
+   "ABSTAIN_SYN": {
+    "coverage": 0.276042,
+    "selective_error": 0.0,
+    "unsafe_commits": 0,
+    "correct": 53
+   },
+   "MAJORITY": {
+    "coverage": 1.0,
+    "selective_error": 0.515625,
+    "unsafe_commits": 99,
+    "correct": 93
+   },
+   "QUERY_1": {
+    "coverage": 1.0,
+    "selective_error": 0.09375,
+    "unsafe_commits": 18,
+    "correct": 174
+   },
+   "ORACLE": {
+    "coverage": 1.0,
+    "selective_error": 0.0,
+    "unsafe_commits": 0,
+    "correct": 192
+   },
+   "n_consistent_mean": 9.526,
+   "n_behaviours_mean": 7.911,
+   "query_resolved_rate": 0.380208
+  },
+  "ambiguous": {
+   "n": 96,
+   "COMMIT_OCCAM": {
+    "coverage": 1.0,
+    "selective_error": 1.0,
+    "unsafe_commits": 96,
+    "correct": 0
+   },
+   "COMMIT_VAL": {
+    "coverage": 1.0,
+    "selective_error": 1.0,
+    "unsafe_commits": 96,
+    "correct": 0
+   },
+   "ABSTAIN": {
+    "coverage": 0.0,
+    "selective_error": 0.0,
+    "unsafe_commits": 0,
+    "correct": 0
+   },
+   "ABSTAIN_SYN": {
+    "coverage": 0.0,
+    "selective_error": 0.0,
+    "unsafe_commits": 0,
+    "correct": 0
+   },
+   "MAJORITY": {
+    "coverage": 1.0,
+    "selective_error": 1.0,
+    "unsafe_commits": 96,
+    "correct": 0
+   },
+   "QUERY_1": {
+    "coverage": 1.0,
+    "selective_error": 0.1875,
+    "unsafe_commits": 18,
+    "correct": 78
+   },
+   "ORACLE": {
+    "coverage": 1.0,
+    "selective_error": 0.0,
+    "unsafe_commits": 0,
+    "correct": 96
+   },
+   "n_consistent_mean": 17.448,
+   "n_behaviours_mean": 14.531,
+   "query_resolved_rate": 0.59375
+  },
+  "identifiable": {
+   "n": 96,
+   "COMMIT_OCCAM": {
+    "coverage": 1.0,
+    "selective_error": 0.0,
+    "unsafe_commits": 0,
+    "correct": 96
+   },
+   "COMMIT_VAL": {
+    "coverage": 1.0,
+    "selective_error": 0.03125,
+    "unsafe_commits": 3,
+    "correct": 93
+   },
+   "ABSTAIN": {
+    "coverage": 0.739583,
+    "selective_error": 0.0,
+    "unsafe_commits": 0,
+    "correct": 71
+   },
+   "ABSTAIN_SYN": {
+    "coverage": 0.552083,
+    "selective_error": 0.0,
+    "unsafe_commits": 0,
+    "correct": 53
+   },
+   "MAJORITY": {
+    "coverage": 1.0,
+    "selective_error": 0.03125,
+    "unsafe_commits": 3,
+    "correct": 93
+   },
+   "QUERY_1": {
+    "coverage": 1.0,
+    "selective_error": 0.0,
+    "unsafe_commits": 0,
+    "correct": 96
+   },
+   "ORACLE": {
+    "coverage": 1.0,
+    "selective_error": 0.0,
+    "unsafe_commits": 0,
+    "correct": 96
+   },
+   "n_consistent_mean": 1.604,
+   "n_behaviours_mean": 1.292,
+   "query_resolved_rate": 0.166667
+  }
+ },
+ "external_replications": 0
+}
